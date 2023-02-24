@@ -230,3 +230,20 @@ This is not an edit feature but it is included in the same menu as it needs a ra
 
 ![Measure](https://user-images.githubusercontent.com/4086913/221310787-e72ad8fc-9c6e-4d0d-a8e9-7d8dcd675a1a.png)
 
+## Regions
+
+Finally we have the regions functionality. Sometimes it will be useful to highlight a region of the samples, maybe you want to share the capture with someone and show which area is important, or maybe you want to save the file for later usage and want to indicate some regions that are important on the capture.
+
+For this we can create a region, for that we first need to select a range of samples, bring the context menu and then choose "Create region". This will bring the region dialog.
+
+![Create region](https://user-images.githubusercontent.com/4086913/221312831-4d21243a-8641-429f-b1a6-c12c83621362.png)
+
+To create a region we can give to it a name and choose a color. Once we have selected the parameters the region will be shown in the sample viewer.
+
+![Region](https://user-images.githubusercontent.com/4086913/221313694-a5f39a3f-714e-48fc-bfea-25aa0a63396c.png)
+
+If we want to get rid of a region right click on the sample marker over the region area and the "Delete region" menu will be enabled, click on it and it will be deleted.
+
+Regions will be adjusted if we edit the samples, if we delete samples that belong to a region the region will be shortened, if we insert the region will be expanded and if all the samples of the region are deleted the region will be also deleted.
+
+# Creating samples
