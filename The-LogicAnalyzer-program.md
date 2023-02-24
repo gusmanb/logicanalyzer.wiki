@@ -198,4 +198,4 @@ Once we have entered all the parameters the analyzed data will be shown.
 
 ![Serial analyzed](https://user-images.githubusercontent.com/4086913/221304690-98773056-c821-41c8-b19b-0459511e33bf.png)
 
-The analyzer will show the analyzed data and if it finds any frame error it will also be shown in the packet as "<F>".
+The analyzer will show the analyzed data and if it finds any frame error it will also be shown in the packet as "F".
