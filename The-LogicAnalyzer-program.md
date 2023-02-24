@@ -199,3 +199,34 @@ Once we have entered all the parameters the analyzed data will be shown.
 ![Serial analyzed](https://user-images.githubusercontent.com/4086913/221304690-98773056-c821-41c8-b19b-0459511e33bf.png)
 
 The analyzer will show the analyzed data and if it finds any frame error it will also be shown in the packet as "F".
+
+# Editing captures
+
+Sometimes it will be useful to edit captures, to get rid of useless samples, insert missing data, duplicate samples, etc. For this we will use the context dialog from the sample marker.
+
+![Edit menu](https://user-images.githubusercontent.com/4086913/221305817-9af8d383-ac5f-4fd3-9ae3-25226ff2ee3f.png)
+
+## Basic editing
+
+First we have the Insert option, this will allow to insert a number of samples in the place that we have clicked. This will bring the create samples dialog, this allows to create samples using the SDL language (more in the Creating samples section).
+
+![Create samples](https://user-images.githubusercontent.com/4086913/221307594-8790753f-c3f2-434c-94d3-2faacb935194.png)
+
+Next we have the regular edit options: cut, copy, paste and delete. To use the cut, copy and delete functions first we must select a range in the sample marker, you can left click on the sample marker and drag, or you can place the temporary marker, go to where you want to end the selection and use Ctrl+left click to create a range (you can drag also once you clicked wit Ctrl+left click). To paste a set of samples you must first have cutted or copied a range of samples.
+
+## Shifting
+
+The next edit operation is Shift, this will shift some channels an ammount of samples.
+
+![Shift samples](https://user-images.githubusercontent.com/4086913/221309006-465d5267-3df6-470b-956a-5de06d2eeddd.png)
+
+The shifting will happen at the specified sample and we can shift as many channels as we want. To select/deselect a channel you can click on it, or you can Ctrl+click and drag to invert the selection status of many channels at once.
+
+We can also choose to shift to the left or to the right, and what will be inserted in the shifted samples, a low value, a high value or rotate the samples.
+
+## Measuring
+
+This is not an edit feature but it is included in the same menu as it needs a range of samples to be selected. If we choose the "Measure" option the Measure dialog will pop with useful information like number of samples selected, duration of the samples, frequency and so on.
+
+![Measure](https://user-images.githubusercontent.com/4086913/221310787-e72ad8fc-9c6e-4d0d-a8e9-7d8dcd675a1a.png)
+
