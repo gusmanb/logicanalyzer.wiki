@@ -97,7 +97,7 @@ Once we press the "Capture" button we will be presented with the Capture dialog.
 
 ![Capture settings](https://user-images.githubusercontent.com/4086913/221279281-5abe0a5e-7ead-4242-8703-36d6bef0d882.png)
 
-### Basic parameters
+## Basic parameters
 
 On the first row of the dialog we will see the basic parameters of the capture: frequency (samples per second), pre-trigger samples and post-trigger samples.
 
@@ -127,11 +127,11 @@ The quantity of samples that we can capture will depend on how many and which ch
 
 This rule applies to the Multidevice the same but taking into account the device that uses the highest channel, so for example, if we have two devices we have 48 available channels, channels 1 to 24 are the first device channels, channels 25 to 48 are the second device channels that range from 1 to 24. Per example, if we choose channel 1 and channel 48 we are using channel 1 of the first device and channel 24 of the second device, so the choosen capture mode will be mode 2.
 
-### Channels
+## Channels
 
 Next we have the channel selector, this allows us to choose which channels we want to capture. You can choose randomly which channels to use, but bear in mind the rules applied by the mode selection. Besides enabling the channel for the capture we can also name the channel, this will be shown in the channel viewer after the channel number and also will be stored in any capture file that is saved (this is really useful to remember which signal is which if we store the capture for a later analysis).
 
-### Triggers
+## Triggers
 
 Finally we have the trigger selector. It is divided in two differentiated sections, the Edge trigger section and the Pattern trigger section.
 
@@ -143,3 +143,59 @@ First, we must specify the base channel, this is the first channel used for the 
 Also we can specify a "fast" mode, this mode is more restrictive but is also more precise, the pattern will only allow up to five channels but the trigger will run at 100Mhz. If we do not select the fast mode the trigger will run approximately at 66Mhz, so keep that in mind. This should not be a problem unless the trigger condition lasts less than a period, as we can choose how many samples we will capture before and affter the trigger we can set up it in a way that we are safe having for sure that we don't miss any important data. This is also compensated by the driver itself, so usually no matter which one we choose it will have approximatelly an error of +-1 sample.
 
 The pattern trigger has these limitations because it uses a secondary PIO unit of the pico to check the trigger pattern wile the edge trigger uses the same program for capturing and detecting the trigger. This is why also we must tie together GPIO0 and GPIO1, the trigger program notifies the capture program of the trigger condition rising GPIO0 and the capture program reads it using GPIO1.
+
+## Running the capture
+
+Once we have set all the parameters we are ready to start the capture. Press on "Accept" and the capture dialog will be closed, the device will start blinking and it will wait for the trigger condition to be met. If for some reason we want to cancel the capture the "Abort" button will be enabled and will stop the capture.
+
+Once the capture finishes the samples will be presented on screen and the sample viewer will jump to a where the trigger happened and will adjust how many samples are shown in screen.
+
+# Analyzing protocols
+
+As we have seen the program includes by default three protocols to analyzer: I2C, SPI and Serial. Once we have a capture loaded we can run as many of these as we need, we can run the same analyzer or multiple different ones sobre a capture, thsi allows to capture per example three SPI devices at once and analyze them on the same capture, or analyze an SPI device and a Serial one, etc.
+
+## I2C analyzer
+
+If we select the I2C analyzer we will be presented with the configuration dialog.
+
+![I2C analyzer](https://user-images.githubusercontent.com/4086913/221299931-f6a05143-d6c6-40c3-bc5a-e02bb1cea47a.png)
+
+To use the analyzer you need to specify which channel is the SDC channel and the SDA channel (clock and data). The dialog looks a bit weird, but that has a reason, all the protocol analyzers are implemented using a common interface, if you want to know how they are implemented check the section Creating a custom analyzer.
+
+Once we have selected both channels the analyzer will run and will show us the information about the capture.
+
+![I2C analyzed](https://user-images.githubusercontent.com/4086913/221300523-39c6b881-09c4-49e0-b3d6-0126883eba27.png)
+
+The analyzer will show the start and stop conditions, the operation requests, addresses and will include in each byte if it was acknoledged or not and  if a frame error happened. The conditions will be shown between "<" and ">", "A" means "Acknowledged", "N" means "Not acknowledged" and "F" means "Frame error".
+
+## SPI analyzer
+
+Choosing the SPI analyzer will bring the SPI analyzer dialog.
+
+![SPI analyzer](https://user-images.githubusercontent.com/4086913/221301628-95bf2dde-34b6-4314-9b9f-1028ca0bd020.png)
+
+Note how this dialog now fits better, and notice that a scrollbar has appeared on the right side, that's because all the settings don't fit in the dialog.
+
+To configure the analyzer we must provide: CS, CK, MISO and MOSI channels, shift direction (LSB to MSB or MSB to LSB) CPOL (polarity) and CPHA (sampling edge). CS, MISO and MOSI channels are optional, if no CS channel is specified the analyzer assumes that the device is always selected, and same for MISO and MOSI, if one of them is not provided it will not be processed (at least one of the IO channels must be selected). The CS channel is mandatory.
+
+Once we have selected the parameters the analyzer will show us the data about the capture.
+
+![SPI analyzed](https://user-images.githubusercontent.com/4086913/221302686-461a2b0b-2580-46d3-84c0-461279cf51f9.png)
+
+The SPI protocol is in fact the simplest (but safest) of the implemented protocols, it is totally synchronous and it has a channel for the master data and for the slave data, so it provides only information about the data that has been read.
+
+## Serial analyzer
+
+Choosing the Serial analyzer will bring the Serial analyzer dialog.
+
+![Serial analyzer](https://user-images.githubusercontent.com/4086913/221303651-36ae10a8-2b54-44ea-afb4-513b4d608474.png)
+
+To configure the analyzer we must provide: The RX and TX channels, polarity (real RS-232 physical layer uses a negative polarity but nowadays is more common to find TTL physical layers which use positive polarity), the data bits, parity, stop bits and bauds. RX and TX are optional but at least one must be provided, and all the rest of the parameters are required.
+
+Before continuing, I must remark that you will get frame errors unless the capture is not correctly done. RS-232 is asynchronous so there is no clock signal, because that the analyzer will try to compute the clock based on the sampling frequency and the specified bauds, but if you don't capture a multiple of the transmission bauds is very possible that it will show framing errors as it will see some bits that are out of the frame position.
+
+Once we have entered all the parameters the analyzed data will be shown.
+
+![Serial analyzed](https://user-images.githubusercontent.com/4086913/221304690-98773056-c821-41c8-b19b-0459511e33bf.png)
+
+The analyzer will show the analyzed data and if it finds any frame error it will also be shown in the packet as "<F>".
