@@ -1,4 +1,4 @@
-<p align="center"><img src="https://user-images.githubusercontent.com/4086913/221263290-0e8598d1-3c6e-4d85-b33a-16c73146cd27.png" width="60%" height="60%" style="display: block; margin: 0 auto" /></p>
+<p align="center"><img src="https://user-images.githubusercontent.com/4086913/221263290-0e8598d1-3c6e-4d85-b33a-16c73146cd27.png" style="display: block; margin: 0 auto" /></p>
 
 This is the main software, the LogicAnalyzer way to use the device.
 
@@ -6,7 +6,7 @@ This is the main software, the LogicAnalyzer way to use the device.
 
 Let's take a look to the main window of the software and its sections.
 
-<img src="https://user-images.githubusercontent.com/4086913/221268584-503ccbbd-e2f5-4146-9538-f4a750292b78.png" width="60%" height="60%" />
+<img src="https://user-images.githubusercontent.com/4086913/221268584-503ccbbd-e2f5-4146-9538-f4a750292b78.png" />
 
 * 1: File menu, allows to manage capture files.
 * 2: Protocol analyzers menu, allows to invoke installed protocol analyzers.
@@ -38,9 +38,9 @@ The file menu allows to manage capture files. LogicAnalyzer allows you to store 
 
 The file menu has these options:
 
-* 1: New..., creates a new capture file. It is created using the "Signal Description Language" (from now on SDL), more info on the edit section.
+* 1: New..., creates a new capture file. It is created using the "Signal Description Language" (from now on SDL), more info on the [Creating samples](#Creating-samples) section.
 * 2: Open..., opens an existing capture file.
-* 3: Save..., saves the current capture, storing all the info about it and the created regions (more info on the Sample Marker section).
+* 3: Save..., saves the current capture, storing all the info about it and the created regions (more info on the [Regions](#Regions) section).
 * 4: Export..., exports the current capture to a CSV file compatible with other programs like PulseView.
 * 5: Exit, closes the application.
 
@@ -48,7 +48,7 @@ The file menu has these options:
 
 ![Protocols menu](https://user-images.githubusercontent.com/4086913/221272819-13497e6d-caa2-40c3-8584-708426357e57.png)
 
-The protocol analyzers menu allows to invoke a protocol analyzer or clear the overlayed information from the sample viewer. Keep in mind that this menu is dynamic, it will show the analyzers that are installed in the "analyzers" folder, you can create your own analyzers (more info on the "protocol plugins" section)and they will be shown here. Also, this menu may change its order as it's populated based on the order that the files are found. For now lets see the ones preinstalled as default.
+The protocol analyzers menu allows to invoke a protocol analyzer or clear the overlayed information from the sample viewer. Keep in mind that this menu is dynamic, it will show the analyzers that are installed in the "analyzers" folder, you can create your own analyzers (more info on the Protocol plugins page) and they will be shown here. Also, this menu may change its order as it's populated based on the order that the files are found. For now lets see the ones preinstalled as default.
 
 * 1: I2C, allows analyze the I2C protocol.
 * 2: SPI, allows to analyze the SPI protocol.
@@ -78,7 +78,7 @@ This dialog is very simple, we introduce the IP address of the device (we must h
 
 ## The Multidevice device
 
-This is used to connect to up to five devices that are connected in daisy chain, the first one will act as master and will be the one responsible of detecting the trigger condition (only complex and fast triggers allowed, more info on the "Capture" section), the other four will act as slaves and will capture once the master has detected the trigger.
+This is used to connect to up to five devices that are connected in daisy chain, the first one will act as master and will be the one responsible of detecting the trigger condition (only complex and fast triggers allowed, more info on the [Capture](#Capture) section), the other four will act as slaves and will capture once the master has detected the trigger.
 
 ![Multidevice connection](https://user-images.githubusercontent.com/4086913/221277047-dccae975-ab8c-4cd9-9d39-7edbcb344218.png)
 
@@ -247,3 +247,52 @@ If we want to get rid of a region right click on the sample marker over the regi
 Regions will be adjusted if we edit the samples, if we delete samples that belong to a region the region will be shortened, if we insert the region will be expanded and if all the samples of the region are deleted the region will be also deleted.
 
 # Creating samples
+
+LogicAnalyzer incorporates a powerful way to create samples, the SDL language. This allows to patch and create capture files from scratch in an easy way. The program incorporates even a syntax coloring editor for the SDL language what makes very easy to create these files.
+
+But, why? Why is so important to create these samples? Well, it is really related to a new functionality that will be added in the future, the possibility to replay a capture file.
+
+We already have seen the Create samples dialog in the [basic editing](#Basic-editing) section but there has been no explanation on how it works, so lets see it in action.
+
+![Create sample sections](https://user-images.githubusercontent.com/4086913/221319437-6eadbb67-b4ef-4d2a-b0e6-6e6860d9c145.png)
+
+Here we have three differentiated sections:
+
+* Ammount selector, specifies how many samples we're going to create, only available in the "Insert" mode.
+* Channel information, here we can see the channel number and name
+* Signal viewer, this is a representation of the signal that has been generated
+
+To generate a signal we click over the signal viewer of a channel and that will bring the signal compositor, if we already have loaded or created an SDL for the channel it will be automatically loaded.
+
+## Signal compositor
+
+Let's see the signal compositor with a file loaded.
+
+![Signal compositor](https://user-images.githubusercontent.com/4086913/221319793-ee273022-f2fb-453f-b9f4-c35706b2b6eb.png)
+
+As we can see the editor coloryzes the syntax so it is easy to spot errors in the SDL. It also allows to save and load SDL files, and can validate if our SDL is well formed. If we validate the file and it is ok it will tell us how many samples will be generated, if it finds an error it will tell us which code has caused it.
+
+Once the SDL is created we can close the signal compositor and the signal view of the channel will be updated with the new signal. If our SDL generates less samples than the specified ones the last sample will be repeated to fill the empty samples.
+
+## The Signal Description Language
+
+This is the language that I have created to describe easily a digital signal. Keep in mind that this is the first version of the language and in the future I may add more functionalities, but for now it makes very easy to create a signal.
+
+The language recognizes four types of objects: directives, primitives, groups and complexes. It also allows to add comments in the C style.
+Each object must be finished by a semicolon except for the last object in the file (this may change in the future, so I recommend to finish ALL the objects with the semicolon).
+
+### Directives
+
+For now there is only a single directive, the "Initial status" directive. This directive indicates which state we assume the line is for the first sample, this is useful when we use the "invert" or "equal" primitives. The initial status directive is represented by the dollar sign followed by a one or a zero indicating the line status.
+
+    $1; //Assume line high
+    $0; //assume line low
+
+### Primitives
+
+Primitives are the most basic of the objects that we can use and describe a signal status followed by a number of samples. The available primitives are:
+
+* h, means "high line", it will generate n samples with a high value.
+* l, means "low line", it will generate n samples with a low value.
+* !, means "invert line", it will generate n samples with the inverse value of the previous sample generated before the primitive.
+* =, means "keep line", it will generate n samples with the same value as the previous sample generated before the primitive.
