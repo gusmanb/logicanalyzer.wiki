@@ -10,4 +10,42 @@ There are three main verbs: "capture" which starts a capture on a device, "netco
 
 # The capture verb
 
-To capture
+To start a capture you must use the "capture" varb and provide seven values:
+
+  * value pos. 0    Required. Device's serial port or IP address and port.
+  * value pos. 1    Required. Desired sampling frequency.
+  * value pos. 2    Required. List of channels to capture (channels sepparated by comma).
+  * value pos. 3    Required. Number of samples to capture before the trigger.
+  * value pos. 4    Required. Number of samples to capture after the trigger.
+  * value pos. 5    Required. Trigger definition in the form of "TriggerType:(Edge, Fast or Complex),Channel:(base trigger channel),Value:(string containing 1's and 0's indicating each trigger chanel state)".
+  * value pos. 6    Required. Name of the output file.
+
+For example, if we want to start a capture at 1Mhz, on COM3, capturing the first four channels, capturing 512 samples before the trigger and 1024 after the trigger and using a positive edge trigger on channel 5 we would use this command line:
+
+    CLCapture capture COM3 1000000 1,2,3,4 512 1024 "TriggerType:Edge,Channel:5,Value:1" capture.csv
+
+If we would like to use a W connected through WiFi, using a complex trigger to match the pattern "1101" starting at channel 5 we would use this command line:
+
+    CLCapture capture 192.168.0.45:4545 1000000 1,2,3,4 512 1024 "TriggerType:Complex,Channel:5,Value:1101" capture.csv
+
+IF you want to know the limitations of the fast and complex triggers refer to the LogicAnalyzer software, it is all described in the capture section.
+
+# The netconfig verb
+
+Before using a Pico W through WiFi you need to connect it at least once to a computer through USB and configure the parameters of the access point to be used. To do this using CLCapture you use the "netconfig" verb.
+
+This verb requires these values:
+
+  * value pos. 0    Required. Device's serial port.
+  * value pos. 1    Required. Access point name.
+  * value pos. 2    Required. Access point password.
+  * value pos. 3    Required. Device IP address.
+  * value pos. 4    Required. Device TCP port.
+
+The Pico has been configured to use WPA2, if you need to support a different cypher scheme then you will need to modify the firmware and change it (in any case I wouldn't recommend any other as the other schemes like WPA1 or WEP are insecure).
+
+For example, this would configure the W to connect to an access point called "MyPoint" and will set-up the pico at IP 192.168.0.45 port 4545:
+
+    CLCapture COM3 MyPoint MyPassword 192.168.0.45 4545
+
+The WiFi settings are stored on the Pico's flash so they are persistent, you only need to execute this once unless you want to change the parameters.
