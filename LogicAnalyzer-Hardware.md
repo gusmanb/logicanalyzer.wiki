@@ -1,0 +1,48 @@
+# Required hardware
+
+As the project target is to create the most cheap but useful device possible I have kept the minimum requirements to a minimum, so minimum that the most simple form of the device is... a Pico, nothing else, you can program the firmware, connect some wires to it and that's it, you have your logic analyzer ready to be used.
+
+This presents some limitations as the Pico only supports 3.3v IO's, so I designed a couple of boards, one for the analyzer itself (basically to make it easier to connect/disconnect Dupont wires and connect it to the secondary board) and a level shifter board.
+
+The level shifter board allows to use voltages that range from 1.6v to 5v, it is referenced by default to 5v but you can reconfigure it to accept an external reference voltage.
+
+Also, the latest version of the analyzer board allows to daisy chain the analyzers so you can chain up to five of these and sample up to 120 channels at once, a massive ammount of channels for a logic analyzer.
+
+# Barebones configuration
+
+To use the Pico as logic analyzer you need to short GPIO0 and GPIO1, these two are reserved for the fast and complex triggers (more info on Firmware and Software sections).
+
+Once you got these shorted upload the UF2 file to the pico and the device is ready to be used.
+
+The Pico pinout is used like this:
+
+![Pinout](https://user-images.githubusercontent.com/4086913/221229250-51e03a76-2e01-48cc-a218-62fd21a8fbfb.png)
+
+# The PCB's
+
+The PCB's are designed using KiCad 6.0, the projects are in the [Electronics](https://github.com/gusmanb/logicanalyzer/tree/master/Electronics/LogicAnalyzer) folder of the repository and contains everything you need to generate the gerber files to be sent to production.
+
+I don't provide pre-configured gerber files as each manufacturer may have different requirements, so use the projects to create yours. You may find pre-generated gerber files inside the project, those are MY gerber files, the ones that I used to send to my provider to build the PCB's, so I would NOT recommend to use them as like I said each manufacturer may require different settings.
+
+# Analyzer board
+
+The analyzer board contains very little components: an horizontal pin header which contains the channels, ground, +3v3, +5v and two external trigger pins, two three-pin connectors (male and female) for daisy-chaining the analyzers, a resistor, a diode and the Pico itself.
+
+<img src="https://user-images.githubusercontent.com/4086913/221230472-f05828de-72f3-4337-a71d-685bb989c1a1.png" height="60%" width="60%" />
+
+The external trigger pins allow to trigger another devices like oscilloscopes using the same trigger pattern requested to the device, this only works for the fast and complex trigger as these are the ones that use the GPIO0/1 bridge to trigger the PIO machines (more info in the firmware).
+
+The pinout of the header is this:
+
+<img src="https://user-images.githubusercontent.com/4086913/204116558-528422eb-4674-4909-9f24-1c0df2d47aab.png" height="60%" width="60%" />
+
+# Shifter board
+
+The shifter board is also very easy to assemble, it contains six TXU0104 level shifters, some decoupling capacitors, the pins/headers to connect to the logic analyzer and the channel wires and a jumper to configure the voltage.
+
+<img src="https://user-images.githubusercontent.com/4086913/221236305-5cb60e68-0777-4dd6-b06d-0af00e82a6ed.png" height="60%" width="60%" />
+
+The shifters are distributed in both sides of the PCB to reduce the size and the trace length (I tried to keep as short as possible the traces to avoid interferences at higher frequencies, but these are also length-matched to avoid discordances in marginal cases) but they are very easy to assemble, I always solder these by hand using the drag method but it also should be no problem to solder them using an infrared oven.
+
+The pinout of the shifter is exactly the same as the logic analyzer except if you remove the 5v reference jumper, in this case the 5v pin becomes the external reference voltage source.
+
