@@ -1,5 +1,3 @@
-# LogicAnalyzer: a 24 channel 100Ms/s logic analyzer.
-
 This is a project to create a very cheap logic analyzer but with capabilities comparable to expensive comercial ones.
 The analyzer can sample up to 24 channels at a maximum speed of 100 million of samples per second, and it can be triggered via a polarity change in a single channel or a pattern formed by up to 16 channels.
 
