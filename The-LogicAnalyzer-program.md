@@ -97,6 +97,8 @@ Once we press the "Capture" button we will be presented with the Capture dialog.
 
 ![Capture settings](https://user-images.githubusercontent.com/4086913/221279281-5abe0a5e-7ead-4242-8703-36d6bef0d882.png)
 
+### Basic parameters
+
 On the first row of the dialog we will see the basic parameters of the capture: frequency (samples per second), pre-trigger samples and post-trigger samples.
 
 The frequency selector allows to choose the ammount of samples per second that we will capture, this can range from 3100 (3.1Khz) to 100000000 (100Mhz).
@@ -125,7 +127,11 @@ The quantity of samples that we can capture will depend on how many and which ch
 
 This rule applies to the Multidevice the same but taking into account the device that uses the highest channel, so for example, if we have two devices we have 48 available channels, channels 1 to 24 are the first device channels, channels 25 to 48 are the second device channels that range from 1 to 24. Per example, if we choose channel 1 and channel 48 we are using channel 1 of the first device and channel 24 of the second device, so the choosen capture mode will be mode 2.
 
+### Channels
+
 Next we have the channel selector, this allows us to choose which channels we want to capture. You can choose randomly which channels to use, but bear in mind the rules applied by the mode selection. Besides enabling the channel for the capture we can also name the channel, this will be shown in the channel viewer after the channel number and also will be stored in any capture file that is saved (this is really useful to remember which signal is which if we store the capture for a later analysis).
+
+### Triggers
 
 Finally we have the trigger selector. It is divided in two differentiated sections, the Edge trigger section and the Pattern trigger section.
 
