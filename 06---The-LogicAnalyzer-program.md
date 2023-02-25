@@ -196,7 +196,7 @@ Choosing the Serial analyzer will bring the Serial analyzer dialog.
 
 To configure the analyzer we must provide: The RX and TX channels, polarity (real RS-232 physical layer uses a negative polarity but nowadays is more common to find TTL physical layers which use positive polarity), the data bits, parity, stop bits and bauds. RX and TX are optional but at least one must be provided, and all the rest of the parameters are required.
 
-Before continuing, I must remark that you will get frame errors unless the capture is not correctly done. RS-232 is asynchronous so there is no clock signal, because that the analyzer will try to compute the clock based on the sampling frequency and the specified bauds, but if you don't capture a multiple of the transmission bauds is very possible that it will show framing errors as it will see some bits that are out of the frame position.
+Before continuing, I must remark that you will get frame errors unless the capture is not correctly done. RS-232 is asynchronous so there is no clock signal, because that the analyzer will try to compute the clock based on the sampling frequency and the specified bauds, but if you don't capture a multiple of the transmission bauds it is very possible that framing errors will be detected as it will read some bits that are out of the frame position.
 
 Once we have entered all the parameters the analyzed data will be shown.
 
