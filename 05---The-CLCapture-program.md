@@ -28,7 +28,7 @@ If we would like to use a W connected through WiFi, using a complex trigger to m
 
     CLCapture capture 192.168.0.45:4545 1000000 1,2,3,4 512 1024 "TriggerType:Complex,Channel:5,Value:1101" capture.csv
 
-IF you want to know the limitations of the fast and complex triggers refer to the LogicAnalyzer software, it is all described in the capture section.
+IF you want to know the limitations of the fast and complex triggers refer to the [LogicAnalyzer program](https://github.com/gusmanb/logicanalyzer/wiki/06---The-LogicAnalyzer-program#basic-parameters) section.
 
 # The netconfig verb
 
