@@ -280,7 +280,7 @@ Once the SDL is created we can close the signal compositor and the signal view o
 
 ## The Signal Description Language
 
-This is the language that I have created to describe easily a digital signal. Keep in mind that this is the first version of the language and in the future I may add more functionalities, but for now it makes very easy to create a signal.
+This is the language that I have created to describe a digital signal. Keep in mind that this is the first version of the language and in the future I may add more functionalities, but for now it makes very easy to create a signal.
 
 The language recognizes six types of objects: directives, primitives, anonymous groups, named groups, group names and complex objects. 
 Each object must be finished by a semicolon except for the last object in the file (this may change in the future, so I recommend to finish ALL the objects with the semicolon).
