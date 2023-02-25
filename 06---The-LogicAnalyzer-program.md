@@ -226,7 +226,7 @@ The next edit operation is Shift, this will shift some channels an ammount of sa
 
 The shifting will happen at the sample where we clicked to bring up the context menu and we can shift as many channels as we want. To select/deselect a channel from the list you can click on it or you can Ctrl+click and drag to invert the selection status of many channels at once.
 
-We can also choose to shift to the left or to the right, and what will be inserted in the shifted samples, a low value, a high value or rotate the samples.
+We can also choose to shift to the left or to the right, and what will be inserted in the shifted samples: a low value, a high value or rotate the samples.
 
 ## Measuring
 
