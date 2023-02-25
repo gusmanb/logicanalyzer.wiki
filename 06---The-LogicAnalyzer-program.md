@@ -26,7 +26,7 @@ Let's take a look to the main window of the software and its sections.
 * 16: Sample viewer selector, selects how many samples are displayed in screen.
 * 17: Capture info, shows information about how the current capture was realized.
 
-Everything is mostly straight forward, the most basic usage would be to connect to a device, press over "capture", configure the capture dialog and accpet it, the device will start the capture and once the capture finishes the samples will be displayed in the sample viewer. But of course, this is the most basic usage, the software allows to do a lot more things so we're going to explore it section by section.
+Everything is mostly straight forward, the most basic usage would be to connect to a device, press over "capture", configure the capture dialog and accept it, the device will start the capture and once the capture finishes the samples will be displayed in the sample viewer. But of course, this is the most basic usage, the software allows to do a lot more things so we're going to explore it section by section.
 
 Now we're going to take a look to all the menus of the application to see to which functionalities we can access and then we will see how to use all the functions of the device.
 
