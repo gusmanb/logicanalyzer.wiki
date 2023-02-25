@@ -156,7 +156,7 @@ As each device of the chain runs its own clock there may be a little deviation b
 
 # Analyzing protocols
 
-As we have seen the program includes by default three protocols to analyzer: I2C, SPI and Serial. Once we have a capture loaded we can run as many of these as we need, we can run the same analyzer or multiple different ones sobre a capture, thsi allows to capture per example three SPI devices at once and analyze them on the same capture, or analyze an SPI device and a Serial one, etc.
+As we have seen the program includes by default three protocol analyzers: I2C, SPI and Serial. Once we have a capture loaded we can run as many of these as we need, we can run the same analyzer or multiple different ones sobre a capture, thsi allows to capture per example three SPI devices at once and analyze them on the same capture, or analyze an SPI device and a Serial one, etc.
 
 ## I2C analyzer
 
