@@ -372,18 +372,26 @@ Ok, now, what are good for these groups? Well, they will be used by the complex 
 
 Ok! So, this looks more interesting, right? Now creating a complex signal with binary data becomes a lot easier!
 
-Let's go with a protocol that I have found latelly, this is the protocol used by the Sincalir microdives, it begins with a preamble of the zero bytes, two 0xFF bytes and after that it contains the data, and it is encoded as manchester differential. We could describe this signal like this:
+Let's go with a protocol (well a pseudo-implementation of it) that I have found latelly, this is the protocol used by the Sincalir microdives, it begins with a preamble of the zero bytes, two 0xFF bytes and after that it contains the data, and it is encoded as manchester differential. We could describe this signal like this:
 
     {<0>,!1,=1}1; //Invert the line and keep it at that value one cycle, we could also write it like "!2" but we use the "=" object for clarity.
     {<1>,!1,!1}1; //Invert the line for the clock sample and invert it again for the data sample.
     {<pzero>,b0x00}10; //Ten zeros for the preamble
-    {<pff>,b0xff}2; //two zeros for the preamble
+    {<pff>,b0xff}2; //Two 255's for the preamble
     {<preamble>,[pzero],[pff]}1; //The composite preamble
 
     $0; //Assume the line is low for the first sample
-    [preamble];s"Hello there!    "; //Write the preamble and a string of 16 chars
+    [preamble];s"Hello there!    "; //Write the preamble and a string of 16 chars with the bits written LSB to MSB
     =10; //Leave the line on the same state at least for 10 samples
-    [preamble];s"L1\r\nL2          "; //Again, preamble and another string
+    [preamble];S"L1\r\nL2          "; //Again, preamble and another string but this time written MSB to LSB
     =10; //Leave the line on the same state at least for 10 samples
     [preamble];{b0xAA,b0x55}8; //Write a preamble and 16 bytes (alternating 0xAA and 0x55)
+    =10; //Leave the line on the same state at least for 10 samples
+
+As you can see now our task of creating complex signals become a lot easier.
+
+### Future of the language
+
+Once the replay capability gets implemented I plan to extend this language even more, to include shorts, integers and longs at least, and may be even templates so we can for example describe more easily things like the RS-232 protocol, right now you must write the start and stop condition before and after each byte, so each string will be one char long, with a template we will define special groups that will be added before each byte of the data used by a template.
+
 
