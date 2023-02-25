@@ -176,7 +176,7 @@ Choosing the SPI analyzer will bring the SPI analyzer dialog.
 
 Note how this dialog now fits better, and notice that a scrollbar has appeared on the right side, that's because all the settings don't fit in the dialog.
 
-To configure the analyzer we must provide: CS, CK, MISO and MOSI channels, shift direction (LSB to MSB or MSB to LSB) CPOL (polarity) and CPHA (sampling edge). CS, MISO and MOSI channels are optional, if no CS channel is specified the analyzer assumes that the device is always selected, and same for MISO and MOSI, if one of them is not provided it will not be processed (at least one of the IO channels must be selected). The CS channel is mandatory.
+To configure the analyzer we must provide: CS, CK, MISO and MOSI channels, shift direction (LSB to MSB or MSB to LSB) CPOL (polarity) and CPHA (sampling edge). CS, MISO and MOSI channels are optional, if no CS channel is specified the analyzer assumes that the device is always selected, and same for MISO and MOSI, if one of them is not provided it will not be processed (at least one of the IO channels must be selected). The CK channel is mandatory.
 
 Once we have selected the parameters the analyzer will show us the data about the capture.
 
