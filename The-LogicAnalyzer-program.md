@@ -394,4 +394,255 @@ As you can see now our task of creating complex signals become a lot easier.
 
 Once the replay capability gets implemented I plan to extend this language even more, to include shorts, integers and longs at least, and may be even templates so we can for example describe more easily things like the RS-232 protocol, right now you must write the start and stop condition before and after each byte, so each string will be one char long, with a template we will define special groups that will be added before each byte of the data used by a template.
 
+# Creating custom analyzers
 
+This is the final section of this document and explains how to create your own protocol analyzers. It is intended for those who would like to extend the capabilities of the LogicAnalyzer software.
+
+To implement a custom protocol analyzer I recommend to use the current solution and add the new analyzer as a project to it.
+
+First we must create a Dll project targeting .net 7.0 and it must reference the LogicAnalyzer project. Once our project is ready we must create at least a class that derives of "LogicAnalyzer.Protocols.ProtocolAnalyzerBase".
+
+This class must implement these members:
+
+    public abstract class ProtocolAnalyzerBase
+    {
+        /// <summary>
+        /// Protocol name to show in the menu
+        /// </summary>
+        public abstract string ProtocolName { get; }
+        /// <summary>
+        /// List of settings needed by the analyzer
+        /// </summary>
+        public abstract ProtocolAnalyzerSetting[] Settings { get; }
+        /// <summary>
+        /// List of signals used by the protocol analyzer
+        /// </summary>
+        public abstract ProtocolAnalyzerSignal[] Signals { get; }
+        /// <summary>
+        /// Validates if settings are correct
+        /// </summary>
+        /// <param name="SelectedSettings">Settings to validate</param>
+        /// <param name="SelectedChannels">Selected channels</param>
+        /// <returns>True if the settins and signals are correct, false in other case</returns>
+        public abstract bool ValidateSettings(ProtocolAnalyzerSettingValue[] SelectedSettings, ProtocolAnalyzerSelectedChannel[] SelectedChannels);
+        /// <summary>
+        /// Analyzes a set of samples
+        /// </summary>
+        /// <param name="SelectedSettings">Settings to use to analyze the protocol</param>
+        /// <param name="SelectedChannels">Channels to analyze</param>
+        /// <returns>An array of analyzed channels</returns>
+        public abstract ProtocolAnalyzedChannel[] Analyze(int SamplingRate, int TriggerSample, ProtocolAnalyzerSettingValue[] SelectedSettings, ProtocolAnalyzerSelectedChannel[] SelectedChannels);
+
+    }
+
+## Settings
+
+The first interesting property to implement is the array of settings that our analyzer will present to the user. These are described by the "ProtocolAnalyzerSetting" class. This class contains these properties:
+
+    public class ProtocolAnalyzerSetting
+    {
+        /// <summary>
+        /// Caption to show in the GIU
+        /// </summary>
+        public string Caption { get; set; } = "";
+        /// <summary>
+        /// Type of setting
+        /// </summary>
+        public ProtocolAnalyzerSettingType SettingType { get; set; }
+        /// <summary>
+        /// If SettingType is of type "list" this array must contain the list entries
+        /// </summary>
+        public string[]? ListValues { get; set; }
+        /// <summary>
+        /// If SettingType is of type "integer" this property must contain the maximum allowed value
+        /// </summary>
+        public int IntegerMaximumValue { get; set; } = 0;
+        /// <summary>
+        /// If SettingType is of type "integer" this property must contain the minimum allowed value
+        /// </summary>
+        public int IntegerMinimumValue { get; set; } = 100;
+        /// <summary>
+        /// If SettingType is of type "boolean" this property contains the text shown in the checkbox
+        /// </summary>
+        public string CheckCaption { get; set; } = "";
+
+        public enum ProtocolAnalyzerSettingType
+        {
+            /// <summary>
+            /// A boolean setting, represented as a checkbox
+            /// </summary>
+            Boolean,
+            /// <summary>
+            /// An integer setting, represented by a numeric up/down box
+            /// </summary>
+            Integer,
+            /// <summary>
+            /// A list setting, represented by a dropdown list
+            /// </summary>
+            List
+        }
+    }
+
+The properties are very straightforward and the comments explain each one. The most remarkable is that we can have three kinds of settings: a boolean value, an integer number or a list of values.
+
+A boolean setting will be represented in the GUI as a checkbox, an integer as a NumericUpDown field and a list as a DropDown list.
+
+## Signals
+
+After the settings we must define which signals we need to analyze a protocol. These are described using the class "ProtocolAnalyzerSignal":
+
+    public class ProtocolAnalyzerSignal
+    {
+        //Name to show in the GUI
+        public string SignalName { get; set; }
+        //If true the signal must be provided, else the signal is optional
+        public bool Required { get; set; }
+    }
+
+As we can see it is self-explanatory, a name to be shown and an indication if the signal is optional or not.
+
+## Settings validation
+
+Before invoking the analysis function the validation function (ValidateSettings) will be called with the settings that the user has selected, these will come represented by the "ProtocolAnalyzerSettingValue" and "ProtocolAnalyzerSelectedChannel" classes. If the provided settings and channels are correct we must return a true, else a false.
+
+#### Settings values
+
+The selected settings will be encapsulated into an array of ProtocolAnalyzerSettingValue classes:
+
+    public class ProtocolAnalyzerSettingValue
+    {
+        //Index of the setting, as provided in the settings array
+        public int SettingIndex { get; set; }
+        //The selected value
+        public object? Value { get; set; }
+    }
+
+Again, the class is self explanatory, it will contain the index of the setting as it was provided in the settings array and an object containing the selected value.
+
+### Selected channel
+
+Each selected channel will be encapsulated into an array of ProtocolAnalyzerSelectedChannel classes, but the Samples array will be empty:
+
+    public class ProtocolAnalyzerSelectedChannel
+    {
+        //Signal name for which the channel was selected
+        public string SignalName { get; set; }
+        //Channel index in the channel viewer
+        public int ChannelIndex { get; set; }
+        //List of samples
+        public byte[] Samples { get; set; }
+    }
+
+We must ensure that we have the channels that we need, the GUI will enforce the channels that are required but optional channels should be checked by the validate function to ensure that we don't have an invalid combination of optional channels.
+
+## Analysis
+
+Once the settings are validated the analysis function (Analyze) will be called. This will receive the settings and the channels that we already have validated, but this time the samples will be filled. The samples will be a zero or a one depending if the line was low or high for the sample.
+
+The analyze function will also receive the sampling rate at which the capture was done and also the trigger sample, this info is useful to determine sampling periods and where to start analyzing data if we want to skip pre-samples.
+
+### Analyzed channels
+
+Once the signals are analyzed we must return an array of analyzed channels, these do not need to match the number of channels that we have received, and will contain only those channels where we want to show data. 
+
+An analyzed channel is represented by the ProtocolAnalyzedChannel class:
+
+    public class ProtocolAnalyzedChannel : ProtocolAnalyzerSelectedChannel, IDisposable
+    {
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="SignalName">Name of the signal that represents the channel</param>
+        /// <param name="ChannelIndex">Channel index, the same that has been received in the ProtocolAnalyzerSelectedChannel</param>
+        /// <param name="SegmentRenderer">Overlay data renderer</param>
+        /// <param name="Segments">Segments to render</param>
+        /// <param name="ForeColor">Fore color used by the renderer</param>
+        /// <param name="BackColor">Background color used by the renderer</param>
+        public ProtocolAnalyzedChannel(string SignalName, int ChannelIndex, ProtocolAnalyzerSegmentRendererBase SegmentRenderer, ProtocolAnalyzerDataSegment[] Segments, Color ForeColor, Color BackColor)
+        {
+            this.SignalName = SignalName;
+            this.ChannelIndex = ChannelIndex;
+            this.SegmentRenderer = SegmentRenderer;
+            this.Segments = Segments;
+            this.ForeColor = ForeColor;
+            this.BackColor = BackColor;
+
+        }
+        /// <summary>
+        /// Instance of the segment renderer
+        /// </summary>
+        public virtual ProtocolAnalyzerSegmentRendererBase SegmentRenderer { get; set; }
+        /// <summary>
+        /// Array of segments to render
+        /// </summary>
+        public virtual ProtocolAnalyzerDataSegment[] Segments { get; set; }
+        /// <summary>
+        /// Foreground color used by the renderer
+        /// </summary>
+        public virtual Color ForeColor { get; set; }
+        /// <summary>
+        /// Background color used by the renderer
+        /// </summary>
+        public virtual Color BackColor { get; set; }
+
+        /// <summary>
+        /// Function called by the program to render a segment
+        /// </summary>
+        /// <param name="Segment"></param>
+        /// <param name="Context"></param>
+        /// <param name="RenderArea"></param>
+        public virtual void Render(ProtocolAnalyzerDataSegment Segment, DrawingContext Context, Rect RenderArea)
+        {
+            SegmentRenderer.RenderSegment(this, Segment, Context, RenderArea);
+        }
+        public virtual void Dispose()
+        {
+
+        }
+    }
+
+The class can be used as-is, it provides the required fields and functions but if you will need to do some extra tasks you can inherit from it and override any property or function that you like.
+
+The constructor requires six parameters: the signal name, the channel index, the segment renderer, the list of segments and the fore and back colors.
+
+To overlay the data over the channels the provided renderer will be called for each segment that becomes visible on the screen. More info will be provided in the next section. There is a pre-made renderer (the one used by all the current protocols) called "SimpleSegmentRenderer", you can provide an instance of this renderer unless you want to use another kind of representation.
+
+The overlayed data is represented as a data segment, these are encapsulated in the ProtocolAnalyzerDataSegment.
+
+    public class ProtocolAnalyzerDataSegment
+    {
+        /// <summary>
+        /// Initial sample of the segment
+        /// </summary>
+        public int FirstSample { get; set; }
+        /// <summary>
+        /// Final sample of the segment
+        /// </summary>
+        public int LastSample { get; set; }
+        /// <summary>
+        /// Value to render in the segment
+        /// </summary>
+        public string Value { get; set; }
+    }
+
+Again, all very self explanatory, we provide in which sample the segment starts, in which sample the segment ends and finally the string to be rendered.
+
+### Segment renderers
+
+As has been already explained the program already contains a basic renderer that will be sufficient for the majority of the cases, but if you want to render more complex data representations you can implement your own renderer. To create a custom renderer you must implement the base class ProtocolAnalyzerSegmentRendererBase:
+
+    public abstract class ProtocolAnalyzerSegmentRendererBase
+    {
+        /// <summary>
+        /// Function called to render an on-screen segment
+        /// </summary>
+        /// <param name="Channel">Analyzed channel where the data will be rendered</param>
+        /// <param name="Segment">Segment to render</param>
+        /// <param name="Context">Graphics context</param>
+        /// <param name="RenderArea">Rectangle where the segment must be rendered</param>
+        public abstract void RenderSegment(ProtocolAnalyzedChannel Channel, ProtocolAnalyzerDataSegment Segment, DrawingContext Context, Rect RenderArea);
+    }
+
+The renderer must at least implement the RenderSegment function, this will be called each time that a segment must be rendered on screen. The function will receive the analyzed channel, the segment to render, an Avalonia UI DrawingContext and a Rect with the coordinates of the segment in screen.
+
+What your renderer does with this information is up to you, you can render a simple string, create complex polygons, render images or whatever you need, but keep in mind that these will be executed each time the user forces a redraw of the sample viewer, by scrolling it, changign the number of on-screen samples or by trashing the render surface.
