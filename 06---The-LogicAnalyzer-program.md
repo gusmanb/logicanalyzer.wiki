@@ -300,10 +300,10 @@ For now there is only a single directive, the "Initial status" directive. This d
 
 Primitives are the most basic of the objects that we can use and describe a line status followed by a number of samples. The available primitives are:
 
-* h, means "high line", it will generate n samples with a high value.
-* l, means "low line", it will generate n samples with a low value.
-* !, means "invert line", it will generate n samples with the inverse value of the previous sample generated before the primitive.
-* =, means "keep line", it will generate n samples with the same value as the previous sample generated before the primitive.
+* "h", means "high line", it will generate n samples with a high value.
+* "l", means "low line", it will generate n samples with a low value.
+* "!", means "invert line", it will generate n samples with the inverse value of the previous sample generated before the primitive.
+* "=", means "keep line", it will generate n samples with the same value as the previous sample generated before the primitive.
 
 For example, if we want to represent four clock cycles of 5 samples per pulse we could write:
 
@@ -368,11 +368,11 @@ First, before using any complex object we must define two special named groups, 
 Ok, now, what are good for these groups? Well, they will be used by the complex types to describe binary data. These objects are:
 
 * byte, represents eight bits
-  * b, this is a byte encoded LSB to MSB
-  * B, this is a byte encoded MSB to LSB
+  * "b", this is a byte encoded LSB to MSB
+  * "B", this is a byte encoded MSB to LSB
 * string, represents an ASCII string
-  * s, this is a string encoded LSB to MSB
-  * S, this is a string encoded MSB to LSB
+  * "s", this is a string encoded LSB to MSB
+  * "S", this is a string encoded MSB to LSB
 
 Ok! So, this looks more interesting, right? Now creating a complex signal with binary data becomes a lot easier!
 
