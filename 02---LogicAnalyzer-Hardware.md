@@ -30,7 +30,7 @@ The analyzer board contains very little components: an horizontal pin header whi
 
 <img src="https://user-images.githubusercontent.com/4086913/221230472-f05828de-72f3-4337-a71d-685bb989c1a1.png" height="60%" width="60%" />
 
-The external trigger pins allow to trigger another devices like oscilloscopes using the same trigger pattern requested to the device, this only works for the fast and complex trigger as these are the ones that use the GPIO0/1 bridge to trigger the PIO machines (more info in the firmware).
+The external trigger pins allow to trigger another devices like oscilloscopes using the same trigger pattern requested to the device, this only works for the fast and complex trigger as these are the ones that use the GPIO0/1 bridge to trigger the PIO machines (more info in the [Firmware](https://github.com/gusmanb/logicanalyzer/blob/master/Firmware/LogicAnalyzer/LogicAnalyzer.pio#L709)).
 
 The pinout of the header is this:
 
