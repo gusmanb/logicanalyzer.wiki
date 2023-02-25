@@ -186,7 +186,7 @@ Once we have selected the parameters the analyzer will show us the data about th
 
 ![SPI analyzed](https://user-images.githubusercontent.com/4086913/221302686-461a2b0b-2580-46d3-84c0-461279cf51f9.png)
 
-The SPI protocol is in fact the simplest (but safest) of the implemented protocols, it is totally synchronous and it has a channel for the master data and for the slave data, so it provides only information about the data that has been read.
+The SPI protocol is in fact the simplest (but safest) of the implemented protocols, it is totally synchronous and it has different lines for the master and slave data, so it provides only information about the data that has been read.
 
 ## Serial analyzer
 
