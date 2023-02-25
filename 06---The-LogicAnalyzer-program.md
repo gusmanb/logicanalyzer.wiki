@@ -354,7 +354,7 @@ So, to invoke the previous group we could do:
 
 This will send eight data pulses and finally the stop condition, our four inverting pulses.
 
-As you can see now the groups become really powerful simplifying the task of describing a signal a lot. But still, this can be a bit painful to create complex signals that are more complex.
+As you can see now the groups become really powerful simplifying the task of describing a signal a lot. But still, this can be a bit painful to create complex signals that are composed of binary data.
 
 ### Complex objects
 
