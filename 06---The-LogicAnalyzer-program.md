@@ -152,7 +152,7 @@ Once the capture finishes the samples will be presented on screen and the sample
 
 ## A note about the Multidevice device
 
-As each device of the chain runs its own clock there may be a little deviation between them, this deviation can be of +-1 sample, so take it into account. You can always fix this deviation after the capture has been done ushing the [Shift](#Shifting) functionality to algin them properly.
+As each device of the chain runs its own clock there may be a little deviation between them, this deviation can be of +-1 sample, so take it into account. You can always fix this deviation after the capture has been done ushing the [Shift](#Shifting) functionality to align them properly.
 
 # Analyzing protocols
 
