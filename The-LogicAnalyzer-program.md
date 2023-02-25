@@ -505,7 +505,7 @@ As we can see it is self-explanatory, a name to be shown and an indication if th
 
 Before invoking the analysis function the validation function (ValidateSettings) will be called with the settings that the user has selected, these will come represented by the "ProtocolAnalyzerSettingValue" and "ProtocolAnalyzerSelectedChannel" classes. If the provided settings and channels are correct we must return a true, else a false.
 
-#### Settings values
+### Settings values
 
 The selected settings will be encapsulated into an array of ProtocolAnalyzerSettingValue classes:
 
