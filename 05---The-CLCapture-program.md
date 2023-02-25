@@ -46,6 +46,6 @@ The Pico has been configured to use WPA2, if you need to support a different cyp
 
 For example, this would configure the W to connect to an access point called "MyPoint" and will set-up the pico at IP 192.168.0.45 port 4545:
 
-    CLCapture COM3 MyPoint MyPassword 192.168.0.45 4545
+    CLCapture netconfig COM3 MyPoint MyPassword 192.168.0.45 4545
 
 The WiFi settings are stored on the Pico's flash so they are persistent, you only need to execute this once unless you want to change the parameters.
