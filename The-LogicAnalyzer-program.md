@@ -48,7 +48,7 @@ The file menu has these options:
 
 ![Protocols menu](https://user-images.githubusercontent.com/4086913/221272819-13497e6d-caa2-40c3-8584-708426357e57.png)
 
-The protocol analyzers menu allows to invoke a protocol analyzer or clear the overlayed information from the sample viewer. Keep in mind that this menu is dynamic, it will show the analyzers that are installed in the "analyzers" folder, you can create your own analyzers (more info on the Protocol plugins page) and they will be shown here. Also, this menu may change its order as it's populated based on the order that the files are found. For now lets see the ones preinstalled as default.
+The protocol analyzers menu allows to invoke a protocol analyzer or clear the overlayed information from the sample viewer. Keep in mind that this menu is dynamic, it will show the analyzers that are installed in the "analyzers" folder, you can create your own analyzers (more info on the [Creating custom analyzers](#Creating-custom-analyzers) section) and they will be shown here. Also, this menu may change its order as it's populated based on the order that the files are found. For now lets see the ones preinstalled as default.
 
 * 1: I2C, allows analyze the I2C protocol.
 * 2: SPI, allows to analyze the SPI protocol.
@@ -629,7 +629,7 @@ Again, all very self explanatory, we provide in which sample the segment starts,
 
 ### Segment renderers
 
-As has been already explained the program already contains a basic renderer that will be sufficient for the majority of the cases, but if you want to render more complex data representations you can implement your own renderer. To create a custom renderer you must implement the base class ProtocolAnalyzerSegmentRendererBase:
+As has been already explained the program contains a basic renderer that will be sufficient for the majority of the cases, but if you want to render more complex data representations you can implement your own renderer. To create a custom renderer you must implement the base class ProtocolAnalyzerSegmentRendererBase:
 
     public abstract class ProtocolAnalyzerSegmentRendererBase
     {
@@ -646,3 +646,15 @@ As has been already explained the program already contains a basic renderer that
 The renderer must at least implement the RenderSegment function, this will be called each time that a segment must be rendered on screen. The function will receive the analyzed channel, the segment to render, an Avalonia UI DrawingContext and a Rect with the coordinates of the segment in screen.
 
 What your renderer does with this information is up to you, you can render a simple string, create complex polygons, render images or whatever you need, but keep in mind that these will be executed each time the user forces a redraw of the sample viewer, by scrolling it, changign the number of on-screen samples or by trashing the render surface.
+
+## Installing your protocol analyzer
+
+The installation is very simple, compile your analyzer, get the resulting Dll and place it in the "analyzers" folder of the application. Once you restart the program it will detect the new analyzer and will be available in the "Protocol analyzers" menu.
+
+# Conclusion
+
+This program has been the result of a lot of work, I'm a single developer and I have designed and programmed everything by myself. It has a lot of room for improvements so if you want to help in the development of the software or have ideas that you think that can be useful for it don't hesitate to leave a comment in the discussion section or open an issue if you find any kind of bug.
+
+Hope you enjoy it!
+
+(C) 2023 - El Dr. Gusman.
