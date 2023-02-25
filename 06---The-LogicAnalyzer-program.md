@@ -320,7 +320,7 @@ The invert and equal are very useful to describe signals that represent for exam
 
 We would be able to write anything with primitives but it would be a really painful task to write each line transition. To simplify this task SDL implements what are known as "Groups". 
 
-First we will see the anonymous groups. An anonymous group is composed by a number of primitives, group names and/or complex objects and a number of repetitions. It will be executed where it is found on the file.
+First we will see the anonymous groups. An anonymous group is composed of a list of objects (excluding anonymous groups) and a number of repetitions. It will be executed where it is found on the file.
 
 An anonymous group is written in the form of:
 
