@@ -278,7 +278,7 @@ Once the SDL is created we can close the signal compositor and the signal view o
 
 This is the language that I have created to describe easily a digital signal. Keep in mind that this is the first version of the language and in the future I may add more functionalities, but for now it makes very easy to create a signal.
 
-The language recognizes four types of objects: directives, primitives, anonymous groups, named groups, group names and complex objects. 
+The language recognizes six types of objects: directives, primitives, anonymous groups, named groups, group names and complex objects. 
 Each object must be finished by a semicolon except for the last object in the file (this may change in the future, so I recommend to finish ALL the objects with the semicolon).
 
 The SDL also recognizes strings, numbers and comments, numbers can be written in decimal (1234...) or hexadecimal (0x12..) and comments can be inline (//blablabla...) or blocks (/* blablabla */). Comment blocks can also be multiline.
