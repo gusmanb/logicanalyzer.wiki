@@ -216,7 +216,7 @@ First we have the Insert option, this will allow to insert a number of samples i
 
 ![Create samples](https://user-images.githubusercontent.com/4086913/221307594-8790753f-c3f2-434c-94d3-2faacb935194.png)
 
-Next we have the regular edit options: cut, copy, paste and delete. To use the cut, copy and delete functions first we must select a range in the sample marker, you can left click on the sample marker and drag, or you can place the temporary marker, go to where you want to end the selection and use Ctrl+left click to create a range (you can drag also once you clicked wit Ctrl+left click). To paste a set of samples you must first have cutted or copied a range of samples.
+Next we have the regular edit options: cut, copy, paste and delete. To use the cut, copy and delete functions first we must select a range in the sample marker, you can left click on the sample marker and drag, or you can place the temporary marker (left click the sample marker), go to where you want to end the selection and use Ctrl+left click to create a range (you can drag also once you clicked wit Ctrl+left click). To paste a set of samples you must first have cutted or copied a range of samples.
 
 ## Shifting
 
