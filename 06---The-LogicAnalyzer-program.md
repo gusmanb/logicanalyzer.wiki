@@ -316,7 +316,7 @@ The invert and equal are very useful to describe signals that represent for exam
 
 We would be able to write anything with primitives, but it would be a really painful taskto write byte by byte. For this SDL implements what are known as "Groups". 
 
-First we will see the anonymous groups. An anonymous group is composed by a number of primitives, group names or complexes and a number of repetitions. and is executed where it is found on the file.
+First we will see the anonymous groups. An anonymous group is composed by a number of primitives, group names and/or complex objects and a number of repetitions. It will be executed where it is found on the file.
 
 An anonymous group is written in the form of:
 
