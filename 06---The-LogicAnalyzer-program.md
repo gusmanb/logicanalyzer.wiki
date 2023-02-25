@@ -150,6 +150,10 @@ Once we have set all the parameters we are ready to start the capture. Press on 
 
 Once the capture finishes the samples will be presented on screen and the sample viewer will jump to a where the trigger happened and will adjust how many samples are shown in screen.
 
+## A note about the Multidevice device
+
+As each device of the chain runs its own clock there may be a little deviation between them, this deviation can be of +-1 sample, so take it into account. You can always fix this deviation after the capture has been done ushing the [Shift](#Shift) functionality to algin them properly.
+
 # Analyzing protocols
 
 As we have seen the program includes by default three protocols to analyzer: I2C, SPI and Serial. Once we have a capture loaded we can run as many of these as we need, we can run the same analyzer or multiple different ones sobre a capture, thsi allows to capture per example three SPI devices at once and analyze them on the same capture, or analyze an SPI device and a Serial one, etc.
