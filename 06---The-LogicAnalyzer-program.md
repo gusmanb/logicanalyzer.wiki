@@ -160,7 +160,7 @@ If we select the I2C analyzer we will be presented with the configuration dialog
 
 ![I2C analyzer](https://user-images.githubusercontent.com/4086913/221299931-f6a05143-d6c6-40c3-bc5a-e02bb1cea47a.png)
 
-To use the analyzer you need to specify which channel is the SDC channel and the SDA channel (clock and data). The dialog looks a bit weird, but that has a reason, all the protocol analyzers are implemented using a common interface, if you want to know how they are implemented check the section Creating a custom analyzer.
+To use the analyzer you need to specify which channel is the SDC channel and the SDA channel (clock and data). The dialog looks a bit weird, but that has a reason, all the protocol analyzers are implemented using a common interface, if you want to know how they are implemented check the section [Creating custom analyzers](#creating-custom-analyzers).
 
 Once we have selected both channels the analyzer will run and will show us the information about the capture.
 
