@@ -82,10 +82,10 @@ This is used to connect to up to five devices that are connected in daisy chain,
 
 ![Multidevice connection](https://user-images.githubusercontent.com/4086913/221277047-dccae975-ab8c-4cd9-9d39-7edbcb344218.png)
 
-First we must select the master device, and then enable as much devices as we have connected in daisy-chain and configure their settings.
+First we must select the master device, and then enable as many devices as we have connected in daisy-chain and configure their settings.
 If we choose a Network device we will be presented with the network settings dialog and the introduced settings will be displayed next to the drop-down menu of the device.
 
-Once we have all the devices set-up se can press on "Accept" and if everything works ok we will see the device comming up as "MULTI_ANALYZER_(version)". Beware that all the devices must share the same device version, if you have different versions programmed in the devices the driver will refuse to connect to them as a multidevice chain.
+Once we have all the devices set-up we can press on "Accept" and if everything works ok we will see the device comming up as "MULTI_ANALYZER_(version)". Beware that all the devices must share the same device version, if you have different versions programmed in the devices the driver will refuse to connect to them as a multidevice chain.
 
 ![Connected multidevice](https://user-images.githubusercontent.com/4086913/221278224-0e64a768-9621-433f-9031-9e6b4b3c08d6.png)
 
