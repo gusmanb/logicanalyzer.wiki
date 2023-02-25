@@ -208,7 +208,7 @@ Sometimes it will be useful to edit captures, to get rid of useless samples, ins
 
 ## Basic editing
 
-First we have the Insert option, this will allow to insert a number of samples in the place that we have clicked. This will bring the create samples dialog, this allows to create samples using the SDL language (more in the Creating samples section).
+First we have the Insert option, this will allow to insert a number of samples in the place that we have clicked. This will bring the create samples dialog, this allows to create samples using the SDL language (more in the [Creating samples](#creating-samples) section).
 
 ![Create samples](https://user-images.githubusercontent.com/4086913/221307594-8790753f-c3f2-434c-94d3-2faacb935194.png)
 
