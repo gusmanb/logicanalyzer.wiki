@@ -274,7 +274,7 @@ Let's see the signal compositor with a file loaded.
 
 ![Signal compositor](https://user-images.githubusercontent.com/4086913/221319793-ee273022-f2fb-453f-b9f4-c35706b2b6eb.png)
 
-As we can see the editor coloryzes the syntax so it is easy to spot errors in the SDL. It also allows to save and load SDL files, and can validate if our SDL is well formed. If we validate the file and it is ok it will tell us how many samples will be generated, if it finds an error it will tell us which code has caused it.
+As we can see the editor colors the syntax so it is easy to spot errors in the SDL. It also allows to save and load SDL files, and can validate if our SDL is well formed. If we validate the file and it is ok it will tell us how many samples will be generated, if it finds an error it will tell us which code has caused it.
 
 Once the SDL is created we can close the signal compositor and the signal view of the channel will be updated with the new signal. If our SDL generates less samples than the specified ones the last sample will be repeated to fill the empty samples.
 
