@@ -278,8 +278,12 @@ Once the SDL is created we can close the signal compositor and the signal view o
 
 This is the language that I have created to describe easily a digital signal. Keep in mind that this is the first version of the language and in the future I may add more functionalities, but for now it makes very easy to create a signal.
 
-The language recognizes four types of objects: directives, primitives, groups and complexes. It also allows to add comments in the C style.
+The language recognizes four types of objects: directives, primitives, anonymous groups, named groups, group names and complex objects. 
 Each object must be finished by a semicolon except for the last object in the file (this may change in the future, so I recommend to finish ALL the objects with the semicolon).
+
+The SDL also recognizes strings, numbers and comments, numbers can be written in decimal (1234...) or hexadecimal (0x12..) and comments can be inline (//blablabla...) or blocks (/* blablabla */). Comment blocks can also be multiline.
+
+Strings are written between quotes and accept escaped characters like C, (\r, \n, \t...). There are also two special chars that need to be escaped and are the quote and the comma, this is because it makes a lot easier to parse the language and it's a very small tradeoff for making the parser tons of times simpler 😄 
 
 ### Directives
 
@@ -290,9 +294,96 @@ For now there is only a single directive, the "Initial status" directive. This d
 
 ### Primitives
 
-Primitives are the most basic of the objects that we can use and describe a signal status followed by a number of samples. The available primitives are:
+Primitives are the most basic of the objects that we can use and describe a line status followed by a number of samples. The available primitives are:
 
 * h, means "high line", it will generate n samples with a high value.
 * l, means "low line", it will generate n samples with a low value.
 * !, means "invert line", it will generate n samples with the inverse value of the previous sample generated before the primitive.
 * =, means "keep line", it will generate n samples with the same value as the previous sample generated before the primitive.
+
+For example, if we want to represent four clock cycles of 5 samples per pulse we could write:
+
+    h5; l5; h5; l5; h5; l5; h5; l5;
+
+The invert and equal are very useful to describe signals that represent for example a NRZ protocol, a differential manchester or similar. Lets imagine that we want to send three bits (101) encoded as NRZ with a clock period of three samples. We could write:
+
+    $0; //Assume line low
+    !3; //Invert line, a "one" bit 
+    =3; //Keep line with the same satus, a "zero" bit
+    !3; //Invert line, a "one" bit
+
+### Groups
+
+We would be able to write anything with primitives, but it would be a really painful taskto write byte by byte. For this SDL implements what are known as "Groups". 
+
+First we will see the anonymous groups. An anonymous group is composed by a number of primitives, group names or complexes and a number of repetitions. and is executed where it is found on the file.
+
+An anonymous group is written in the form of:
+
+    {(list of objects)}(repetitions);
+
+The list of objects must be sepparated by a comma and cannot contain other anonymous groups.
+
+Lets see an example. Let's suppose our first example where we have created a clock signal, and now we want to extend it to instead of four cycles to be 1000 cycles long. We can write it like this:
+
+    {h5, l5}1000;
+
+A lot shorter and easier to read, right? As you can see the anonymous groups are powerful, but as they are executed in place and cannot be reused they become a bit limited for very complex signals.
+
+For this SDL implements named groups. A named group is a group definition with a given name that can be invoked as many times as we need using a group name object. The group will not be executed where it is found, instead its definition will be kept in memory and will be invoked each time it is referenced by a group name.
+
+A named group is written in the form of:
+
+    {<(name)>,(list of objects)}(repetitions);
+
+The syntax is the same as for the anonymous groups but it contains at the beginning the name of the group. For example, lets suppose that we have a protocol that has a stop condition for each frame of data that is four pulses that invert the line value. We could write it like this:
+
+    {<stop>, !1}4;
+
+Now, we can invoke this group using the group name object. The group name object is written in the form of:
+
+    [(group name)]
+
+So, to invoke the previous group we could do:
+
+    h1;l1;h1;h1;l1;h1;l1;l1;[stop];
+
+This will send eight data pulses and finally the stop condition, our four inverting pulses.
+
+As you can see now the groups become really powerful simplifying the task of describing a signal a lot. But still, this can be a bit painful to create complex signals that are more complex.
+
+### Complex objects
+
+To describe really complex signals (for example serial transmissions) it could be a pain to create these manually, even using groups, so SDL exposes two complex objects with two variants.
+
+First, before using any complex object we must define two special named groups, the group "0" and the group "1". These two groups will describe which levels will represent a one or a zero in a binary transference. For example, let's implement the zero and one bits for a manchester differential protocol. This protocol has a clock and a transition per bit in the same line, so each bit really lasts two cycles, one where a transition of the line must happen always (the clock) and one that may or may not have a transition (a one or a zero). Said this, we can describe these bits like these:
+
+    {<0>,!1,=1}1; //Invert the line and keep it at that value one cycle, we could also write it like "!2" but we use the "=" object for clarity.
+    {<1>,!1,!1}1; //Invert the line for the clock sample and invert it again for the data sample.
+
+Ok, now, what are good for these groups? Well, they will be used by the complex types to describe binary data. These objects are:
+
+* byte, represents eight bits
+  * b, this is a byte encoded LSB to MSB
+  * B, this is a byte encoded MSB to LSB
+* string, represents an ASCII string
+  * s, this is a string encoded LSB to MSB
+  * S, this is a string encoded MSB to LSB
+
+Ok! So, this looks more interesting, right? Now creating a complex signal with binary data becomes a lot easier!
+
+Let's go with a protocol that I have found latelly, this is the protocol used by the Sincalir microdives, it begins with a preamble of the zero bytes, two 0xFF bytes and after that it contains the data, and it is encoded as manchester differential. We could describe this signal like this:
+
+    {<0>,!1,=1}1; //Invert the line and keep it at that value one cycle, we could also write it like "!2" but we use the "=" object for clarity.
+    {<1>,!1,!1}1; //Invert the line for the clock sample and invert it again for the data sample.
+    {<pzero>,b0x00}10; //Ten zeros for the preamble
+    {<pff>,b0xff}2; //two zeros for the preamble
+    {<preamble>,[pzero],[pff]}1; //The composite preamble
+
+    $0; //Assume the line is low for the first sample
+    [preamble];s"Hello there!    "; //Write the preamble and a string of 16 chars
+    =10; //Leave the line on the same state at least for 10 samples
+    [preamble];s"L1\r\nL2          "; //Again, preamble and another string
+    =10; //Leave the line on the same state at least for 10 samples
+    [preamble];{b0xAA,b0x55}8; //Write a preamble and 16 bytes (alternating 0xAA and 0x55)
+
