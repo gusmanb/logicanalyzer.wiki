@@ -10,13 +10,17 @@ Also, the latest version of the analyzer board allows to daisy chain the analyze
 
 # Barebones configuration
 
-To use the Pico as logic analyzer you need to short GPIO0 and GPIO1, these two are reserved for the fast and complex triggers (more info on Firmware and Software sections).
+To use the Pico (or another RP2040 based board like the RP2040 Zero) as logic analyzer you need to short the trigger pins, these two are reserved for the fast and complex triggers (more info on Firmware and Software sections).
 
-Once you got these shorted upload the UF2 file to the pico and the device is ready to be used.
+Once you got these shorted upload the UF2 file to the board and the device is ready to be used.
 
-The Pico pinout is used like this:
+The Pico pinout is this:
 
-![Pinout](https://user-images.githubusercontent.com/4086913/221229250-51e03a76-2e01-48cc-a218-62fd21a8fbfb.png)
+![Pinout pico](https://user-images.githubusercontent.com/4086913/221229250-51e03a76-2e01-48cc-a218-62fd21a8fbfb.png)
+
+And the Zero pinout:
+
+![Pinout Zero](https://user-images.githubusercontent.com/4086913/231155875-cfff20ca-06a7-4d94-9457-ae20f5cc5ab6.png)
 
 # The PCB's
 
