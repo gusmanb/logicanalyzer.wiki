@@ -16,4 +16,4 @@ The solution includes two executables and five libraries. The first executable "
 
 # Notes for Linux and MacOS users
 
-The programs are built and packaged under Windows, so the executables will lack the execution permission. Once you have decompressed the applications you will need to issue a "chmod +x {executable}" in order to be able to run it. Also, for the osx-arm version you will need to remove the executable and all the dylib's from quarantine, the fastest way is to remove the full directory from quarantine issuing a "xattr -r -d com.apple.quarantine {directory}". 
+The programs are built and packaged under Windows, so the executables will lack the execution permission. Once you have decompressed the applications you will need to issue a "chmod +x {executable}" in order to be able to run it. Also, for the osx-arm version you will need to remove the executable and all the dylib's from quarantine, the fastest way is to remove the full directory from quarantine issuing a "sudo xattr -r -d com.apple.quarantine {directory}". 
