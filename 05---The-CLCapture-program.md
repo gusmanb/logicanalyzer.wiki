@@ -22,7 +22,7 @@ To start a capture you must use the "capture" verb and provide seven values:
 
 For example, if we want to start a capture at 1Mhz, on COM3, capturing the first four channels, capturing 512 samples before the trigger and 1024 after the trigger and using a positive edge trigger on channel 5 we would use this command line:
 
-    CLCapture capture COM3 1000000 1,2,3,4 512 1024 "TriggerType:Edge,Channel:5,Value:1" capture.csv
+    CLCapture capture COM3 1000000 1:SDA,2:SCL 512 1024 "TriggerType:Edge,Channel:5,Value:1" capture.csv
 
 If we would like to use a W connected through WiFi, using a complex trigger to match the pattern "1101" starting at channel 5 we would use this command line:
 
