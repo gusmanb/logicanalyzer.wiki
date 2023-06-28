@@ -20,7 +20,7 @@ To start a capture you must use the "capture" verb and provide seven values:
   * value pos. 5    Required. Trigger definition in the form of "TriggerType:(Edge, Fast or Complex),Channel:(base trigger channel),Value:(string containing 1's and 0's indicating each trigger chanel state)".
   * value pos. 6    Required. Name of the output file.
 
-For example, if we want to start a capture at 1Mhz, on COM3, capturing the first four channels, capturing 512 samples before the trigger and 1024 after the trigger and using a positive edge trigger on channel 5 we would use this command line:
+For example, if we want to start a capture at 1Mhz, on COM3, capturing the first two channels with names "SDA" and "SCL", capturing 512 samples before the trigger and 1024 after the trigger and using a positive edge trigger on channel 5 we would use this command line:
 
     CLCapture capture COM3 1000000 1:SDA,2:SCL 512 1024 "TriggerType:Edge,Channel:5,Value:1" capture.csv
 
