@@ -14,7 +14,7 @@ To start a capture you must use the "capture" verb and provide seven values:
 
   * value pos. 0    Required. Device's serial port or IP address and port.
   * value pos. 1    Required. Desired sampling frequency.
-  * value pos. 2    Required. List of channels to capture (channels sepparated by comma).
+  * value pos. 2    Required. List of channels to capture (channels sepparated by comma, can contain a name adding a semicolon after the channel number, no spaces allowed).
   * value pos. 3    Required. Number of samples to capture before the trigger.
   * value pos. 4    Required. Number of samples to capture after the trigger.
   * value pos. 5    Required. Trigger definition in the form of "TriggerType:(Edge, Fast or Complex),Channel:(base trigger channel),Value:(string containing 1's and 0's indicating each trigger chanel state)".
