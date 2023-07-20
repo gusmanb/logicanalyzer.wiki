@@ -1,4 +1,4 @@
-<p align="center"><img src="https://user-images.githubusercontent.com/4086913/221263290-0e8598d1-3c6e-4d85-b33a-16c73146cd27.png" style="display: block; margin: 0 auto" /></p>
+<p align="center"><img src="https://github.com/gusmanb/logicanalyzer/assets/4086913/8655d3ae-7d52-4a0c-8e15-f6361f3763ef" style="display: block; margin: 0 auto" /></p>
 
 This is the main software, the LogicAnalyzer way to use the device.
 
@@ -155,6 +155,23 @@ Once the capture finishes the samples will be presented on screen and the sample
 ## A note about the Multidevice device
 
 As each device of the chain runs its own clock there may be a little deviation between them, this deviation can be of +-1 sample, so take it into account. You can always fix this deviation after the capture has been done ushing the [Shift](#Shifting) functionality to align them properly.
+
+# Navigating on the capture viewer
+
+Once you have captured data or opened a stored capture the samples will be presented in the main screen.
+
+![imagen](https://github.com/gusmanb/logicanalyzer/assets/4086913/13c12904-52e5-47ba-ad11-1e037ca4dc80)
+
+To simplify navigation in the capture viewer, once you place the cursor over the scroll bar a reduced representation of the full capture will pop-up so you will be able the full data and a marker to see where the start of the presented data is.
+
+Also, you can use some shortcuts to move the captured data:
+
+* Ctrl+Left:   move samples to the right a 10% of the visible samples
+* Ctrl+Right:  move samples to the left a 10% of the visible samples
+* Ctrl+Down:   move samples to the right a 100% of the visible samples (a full page)
+* Ctrl+Up:     move samples to the left a 100% of the visible samples (a full page)
+* Shift+Left:  move samples one sample to the right
+* Shift+Right: move samples one sample to the left
 
 # Analyzing protocols
 
