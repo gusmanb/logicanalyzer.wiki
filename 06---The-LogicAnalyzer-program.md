@@ -95,7 +95,7 @@ Now that we are familiar with the connection process let's go to the real deal, 
 
 Once we press the "Capture" button we will be presented with the Capture dialog.
 
-![Capture settings](https://user-images.githubusercontent.com/4086913/221279281-5abe0a5e-7ead-4242-8703-36d6bef0d882.png)
+![Capture settings](https://github.com/gusmanb/logicanalyzer/assets/4086913/f726ee11-2dfa-4626-a348-e58d0459a358)
 
 ## Basic parameters
 
@@ -136,6 +136,7 @@ Next we have the channel selector, this allows us to choose which channels we wa
 Finally we have the trigger selector. It is divided in two differentiated sections, the Edge trigger section and the Pattern trigger section.
 
 The edge trigger is the most simple but fastest of all, it will trigger when a channel takes a high or low value. If we select the "Edge" radio button we will be able to select one of the 24 channels which will be the trigger channel, and also we can choose if the edge is positive or negative (high or low). Beware that this trigger mode will not be available if we are using a multidevice, this can only work with pattern triggers.
+Also, we have the burst mode activation. In this mode the device will capture n bursts of data, after the first trigger and once the specified data ammount for post-trigger samples is captured the trigger detector is automatically rearmed and the device will start a capture again once the trigger condition is met, this allows to do an efficient use of the sample memory discarding unwanted data. The trigger rearming takes approximatelly 2 cycles of capture data, so if you use a safe sampling frecuency you can use small bursts and not to lose any valuable information while discarding all unnecessary "blank" samples. For example, if you are going to capture data from a SPI port running at 1Mhz you can configure the trigger to use the CS line, do bursts of 50 samples and capture at a frequency of 5Mhz, this will give 5 samples per transferred bit and if the port is transferring when the burst is finished the trigger will be rearmed immediatelly and you still will capture the bit correctly.
 
 The pattern trigger is a lot more complex, instead of a single channel we can use up to 16 channels and it will be met when all the specified channels form a concrete pattern, but this is also slower than the edge trigger and has some restrictions.
 First, we must specify the base channel, this is the first channel used for the pattern. It can range from channel 1 to channel 16 and the pattern cannot exceed channel 16, so if we use channel 8 as the base channel we have 9 channels available for the pattern, if we choose channel 2 we have 15 channels available for the pattern, etc.
