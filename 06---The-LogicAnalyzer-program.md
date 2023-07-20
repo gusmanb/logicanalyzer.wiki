@@ -162,7 +162,7 @@ Once you have captured data or opened a stored capture the samples will be prese
 
 ![imagen](https://github.com/gusmanb/logicanalyzer/assets/4086913/13c12904-52e5-47ba-ad11-1e037ca4dc80)
 
-To simplify navigation in the capture viewer, once you place the cursor over the scroll bar a reduced representation of the full capture will pop-up so you will be able the full data and a marker to see where the start of the presented data is.
+To simplify navigation in the capture viewer, once you place the cursor over the scroll bar a reduced representation of the full capture will pop-up so you will be able to see the full data and a marker representing the start of the visible data.
 
 Also, you can use some shortcuts to move the captured data:
 
