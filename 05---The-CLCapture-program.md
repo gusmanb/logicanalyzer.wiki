@@ -10,7 +10,7 @@ There are three main verbs: "capture" which starts a capture on a device, "netco
 
 # The capture verb
 
-To start a capture you must use the "capture" verb and provide seven values:
+To start a capture you must use the "capture" verb and provide eight values:
 
   * value pos. 0    Required. Device's serial port or IP address and port.
   * value pos. 1    Required. Desired sampling frequency.
