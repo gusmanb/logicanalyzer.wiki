@@ -80,7 +80,7 @@ If you want to daisy-chain boards, also add the following:
 
 > [!NOTE]
 > 
-> 20 way headers are not necessary if you buy a Pico H/Pico WH, as the H suffix means they have the headers already soldered on. However, the cost difference may be more than just buying the headers would be and soldering them on yourself. You can also buy the headers in longer break-away lengths that may be cheaper (eg: a single 40 pin length snapped in half, etc).
+> 20 way headers are not necessary if you buy a Pico H/Pico WH, as the H suffix means they have the headers already soldered on. However, the cost difference may be more than just buying the headers would be and soldering them on yourself. You can also buy the headers in longer break-away lengths that may be cheaper (eg: a single 40 pin length snapped in half, etc). Also you can opt to solder the Pico directly to the board as it is prepared to use the castellated mounting holes.
 
 > [!NOTE]
 > 
