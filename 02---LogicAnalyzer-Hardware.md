@@ -50,3 +50,38 @@ The shifters are distributed in both sides of the PCB to reduce the size and the
 
 The pinout of the shifter is exactly the same as the logic analyzer except if you remove the 5v reference jumper, in this case the 5v pin becomes the external reference voltage source.
 
+# BOM
+
+### Logic Analyzer
+
+| Qty | Item Detail | Example supplier code |
+| --- | --- | --- |
+| 1 | Raspberry Pi Pico (or Pico W) | Raspberry Pi SC0915 (Pico) or SC0918 (Pico W) |
+| 2 | 20 way straight pin headers 2.54mm (0.100") pitch | Adam Tech PH1-20-UA |
+| 1 | 1N4148 General Purpose Diode, SOD80/Mini-MELF package | Onsemi LL4148 |
+| 1 | 100K Resistor, 1%, 1/10W, SMD 0603 package | Vishay Dale CRCW0603100KFKEA |
+| 1 | 30 pin dual row right angle header socket (2x15 pin) | Sullins Connector Solutions PPPC152LJBN-RC |
+
+If you want to daisy-chain boards, also add the following:
+
+| Qty | Item Detail | Example supplier code |
+| --- | --- | --- |
+| 1 | 3 way right angle header socket (1x3) | Sullins Connector Solutions PPPC031LGBN-RC |
+| 1 | 3 way right angle header pins (1x3) | Adam Tech PH1RA-03-UA |
+
+### Level Shifter
+
+| Qty | Item Detail | Example supplier code |
+| --- | --- | --- |
+| 1 | 30 pin dual row right angle header socket (2x15 pin) | Sullins Connector Solutions PPPC152LJBN-RC |
+| 1 | 30 pin dual row right angle header pins (2x15 pin) | Adam Tech PH2RA-30-UA |
+| 12 | 0.1uF (100nF) Ceramic Capacitor 16V 10% SMD 0603 package | YAGEO CC0603KRX7R7BB104 |
+| 6 | Texas Instruments TXU0104 IC Translator Unidirectional IC 14-TSSOP package | Texas Instruments TXU0104PWR |
+
+> [!NOTE]
+> 
+> 20 way headers are not necessary if you buy a Pico H/Pico WH, as the H suffix means they have the headers already soldered on. However, the cost difference may be more than just buying the headers would be and soldering them on yourself. You can also buy the headers in longer break-away lengths that may be cheaper (eg: a single 40 pin length snapped in half, etc).
+
+> [!NOTE]
+> 
+> Device has been tested with a PCB thickness of 1.6mm
