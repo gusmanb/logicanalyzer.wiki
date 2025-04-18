@@ -18,6 +18,23 @@ The solution includes two executables and five libraries. The first executable "
 
 The programs are built and packaged under Windows, so the executables will lack the execution permission. Once you have decompressed the applications you will need to issue a "chmod +x {executable}" in order to be able to run it. Also, for the osx-arm version you will need to remove the executable and all the dylib's from quarantine, the fastest way is to remove the full directory from quarantine issuing a "sudo xattr -r -d com.apple.quarantine {directory}".
 
+## Update for Linux users with Python problems
+
+There are some distros that contain some cut-down Python versions. These actions may mitigate problems for you:
+
+- Try to install latest version of Mono.
+- Install Python 3.13
+- Ensure that setuptools are installed
+- Create a venv and activate it before launching the analizer. Recommended to use a script:
+
+```
+#! /bin/bash
+echo "Logic Analyzer start ..."
+source ./.venv/bin/activate
+./LogicAnalyzer
+echo "Done ..."
+```
+
 ## Update for Mac users
 
 Apple being the greedy company that it is now is blocking even the quarantine removal workaround, you will need to codesign yourself the app in order for it to work: "codesign --force --deep -s - ./LogicAnalyzer"
