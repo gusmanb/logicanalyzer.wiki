@@ -19,7 +19,7 @@ The solution includes two executables and five libraries. The first executable "
 Now the software implements all the analyzers from Sigrok and to support these you must have installed Python 3.7 or higher in your machine.
 The program will try to auto locate the installation path and on the tests that have been conducted it located the path correctly, but in case that you find any problem you can create a file called “python.cfg” in the folder of the application containing a single line with the path to where Python DLL is installed. 
 
-For example, on Windows it can be “C:\Program Files\Python37\python37.dll”, on Linux it can be “/usr/lib/python3.7/config-3.7m-x86_64-linux-gnu/libpython3.7m.so”. Beware to not to add anything else (whitespaces, carriage returns, etc) to the file or it will fail!
+For example, on Windows it can be `C:\Program Files\Python37\python37.dll`, on Linux it can be `/usr/lib/python3.7/config-3.7m-x86_64-linux-gnu/libpython3.7m.so`. Beware to not to add anything else (whitespaces, carriage returns, etc) to the file or it will fail!
 
 If all of this fails, the application will always create a log of the detection system in the file “PythonInitLog.txt”, you can upload it to the repository and I will analyze the problem.
 
